@@ -1,3 +1,5 @@
+
+using TmsApi.Models;
 namespace TmsApi.Entities;
 public class Assessment
 {

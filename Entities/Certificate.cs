@@ -1,4 +1,5 @@
-using System;
+
+using TmsApi.Models;
 namespace TmsApi.Entities;
 public class Certificate {
 public int Id { get; set; } // surrogate primary key

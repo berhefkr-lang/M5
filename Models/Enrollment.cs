@@ -1,4 +1,4 @@
-namespace TmsApi.Entities;
+namespace TmsApi.Models;
 
 public class Enrollment
 {
@@ -10,7 +10,7 @@ public class Enrollment
 
     public decimal? Grade { get; set; }
 
-    public DateTime EnrolledAt { get; set; } = DateTime.UtcNow;
+    public DateTime EnrolledAt { get; set; }
 
     public Student Student { get; set; } = null!;
 

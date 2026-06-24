@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using TmsApi.Data;
-
 namespace TmsApi.Controllers;
 
 [ApiController]

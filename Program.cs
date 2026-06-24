@@ -1,15 +1,14 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using TmsApi.Data;
-using TmsApi.Entities;
+using TmsApi.Models;
+using TmsApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services
 builder.Services.AddControllers();
-
+builder.Services.AddScoped<StudentService>();
 builder.Services.AddEndpointsApiExplorer();
-
 builder.Services.AddSwaggerGen();
 
 // Register DbContext
@@ -37,8 +36,7 @@ app.MapControllers();
 // Seed database
 using (var scope = app.Services.CreateScope())
 {
-    var context = scope.ServiceProvider
-        .GetRequiredService<TmsDbContext>();
+    var context = scope.ServiceProvider.GetRequiredService<TmsDbContext>();
 
     context.Database.Migrate();
 
@@ -48,34 +46,30 @@ using (var scope = app.Services.CreateScope())
         {
             new()
             {
-                RegistrationNumber = "TMS-2026-0001",
                 Name = "Alice Smith",
-                GPA = 3.8m,
-                IsActive = true
+                Email = "alice@email.com",
+                GPA = 3.8m
             },
 
             new()
             {
-                RegistrationNumber = "TMS-2026-0002",
                 Name = "Bob Jones",
-                GPA = 2.9m,
-                IsActive = true
+                Email = "bob@email.com",
+                GPA = 2.9m
             },
 
             new()
             {
-                RegistrationNumber = "TMS-2026-0003",
                 Name = "Charlie Brown",
-                GPA = 3.4m,
-                IsActive = false
+                Email = "charlie@email.com",
+                GPA = 3.4m
             },
 
             new()
             {
-                RegistrationNumber = "TMS-2026-0004",
                 Name = "Diana Prince",
-                GPA = 3.9m,
-                IsActive = true
+                Email = "diana@email.com",
+                GPA = 3.9m
             }
         };
 
@@ -106,7 +100,6 @@ using (var scope = app.Services.CreateScope())
         };
 
         context.Courses.AddRange(courses);
-
         context.SaveChanges();
 
         var enrollments = new List<Enrollment>
@@ -141,11 +134,9 @@ using (var scope = app.Services.CreateScope())
         };
 
         context.Enrollments.AddRange(enrollments);
-
         context.SaveChanges();
     }
 }
 
 app.Run();
-
  
