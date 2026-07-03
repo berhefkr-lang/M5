@@ -2662,11 +2662,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/fayemezengie/TmsCore/TmsApi/TmsApi.csproj",
+      "projectUniqueName": "/Users/fayemezengie/M5/TmsApi.csproj",
       "projectName": "TmsApi",
-      "projectPath": "/Users/fayemezengie/TmsCore/TmsApi/TmsApi.csproj",
+      "projectPath": "/Users/fayemezengie/M5/TmsApi.csproj",
       "packagesPath": "/Users/fayemezengie/.nuget/packages/",
-      "outputPath": "/Users/fayemezengie/TmsCore/TmsApi/obj/",
+      "outputPath": "/Users/fayemezengie/M5/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/fayemezengie/.nuget/NuGet/NuGet.Config"

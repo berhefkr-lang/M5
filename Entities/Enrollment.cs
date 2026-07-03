@@ -12,7 +12,9 @@ public class Enrollment
 
     public DateTime EnrolledAt { get; set; } = DateTime.UtcNow;
 
-    public Student Student { get; set; } = null!;
+    // Exercise 9: bulk archive
+    public bool IsArchived { get; set; } = false;
 
+    public Student Student { get; set; } = null!;
     public Course Course { get; set; } = null!;
 }

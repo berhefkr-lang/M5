@@ -12,6 +12,9 @@ public class Student
 
     public bool IsActive { get; set; } = true;
 
+    // Exercise 9: Soft delete
+    public bool IsDeleted { get; set; } = false;
+
     public ICollection<Enrollment> Enrollments { get; set; }
         = new List<Enrollment>();
 }
